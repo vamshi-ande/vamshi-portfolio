@@ -1,0 +1,46 @@
+.open-pair { position: relative; padding-bottom: 14vw; }
+.open-pair > .pic:first-child { margin-left: 0; width: 100%; }
+.open-pair img { display: block; width: 100%; }
+.open-pair .phone { position: absolute; right: var(--g); bottom: 0; width: 34vw; max-height: 88%; border: 5px solid var(--color-ink); }
+@media (min-width: 768px) {
+  .open-pair { padding-bottom: 7vw; }
+  .open-pair > .pic:first-child { width: 80vw; }
+  .open-pair .phone { width: 21vw; right: 7vw; border-width: 8px; max-height: 92%; }
+}
+.bg-shirt .soft { color: var(--color-mist); }
+
+.facts { display: grid; gap: 2.5rem var(--col); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.75rem; }
+.facts dd { font-size: clamp(2.6rem, 4.2vw, 5rem); line-height: 0.9; white-space: nowrap; }
+
+.flow { counter-reset: s; }
+.flow li {
+  position: relative;
+  counter-increment: s;
+  display: grid;
+  gap: 0 var(--col);
+  padding: 0 0 2.2rem 3.5rem;
+}
+.flow li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  background: var(--color-lavender);
+  color: var(--color-ink);
+  font: 700 1rem var(--font-sans);
+}
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 1rem; top: 2rem; bottom: 0; width: 3px; background: var(--color-rule); }
+.flow li:last-child { padding-bottom: 0; }
+
+.layers > div { background: var(--color-plum); padding: 1.4rem clamp(1rem, 2vw, 2rem); margin-bottom: 0.5rem; }
+.layers dd { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.layers dd span { background: var(--color-shirt); padding: 0.4em 0.75em; }
+@media (min-width: 768px) {
+  .layers > div { display: grid; grid-template-columns: 13rem 1fr; align-items: baseline; }
+  .layers dd { margin: 0; }
+}

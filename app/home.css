@@ -1,0 +1,304 @@
+/* ── The film ───────────────────────────────────────────────────────────
+   Base styles are the phone edition: eight chapters, each picture wider than the last.
+   The pinned film replaces them in the media query at the end. */
+.hero-in {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 36rem;
+  max-height: 60rem;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+.hero h1 {
+  display: contents;
+}
+.hero-a,
+.hero-b,
+.hero-man {
+  grid-area: 1 / 1;
+}
+.hero-a,
+.hero-b {
+  margin-left: calc(var(--g) - 0.2rem);
+}
+.hero-a {
+  align-self: start;
+  margin-top: calc(var(--header) + 0.75rem);
+  color: var(--color-lavender);
+}
+.hero-a > span,
+.hero-b > span {
+  display: block;
+}
+.hero-a > span {
+  font-size: min(35vw, 21svh);
+}
+.hero-b {
+  z-index: 2;
+  align-self: end;
+}
+.hero-b > span {
+  font-size: min(21.6vw, 13svh);
+  line-height: 0.82;
+}
+.hero-man {
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  margin-right: -14vw;
+  width: auto;
+  height: min(66%, 112vw);
+  max-width: none;
+}
+.hero-voice {
+  display: none;
+}
+.hero-intro {
+  z-index: 3;
+  grid-area: 2 / 1;
+  padding: 1.1rem var(--g) 1.4rem;
+  background: var(--color-ink);
+  font-size: 1rem;
+}
+.hero-cue {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--color-lavender);
+}
+.hero-cue::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  background: currentColor;
+  animation: cue 2.4s var(--ease-film) 3;
+}
+@keyframes cue {
+  40%, 60% { transform: translateY(0.9rem); }
+}
+.scene {
+  padding: clamp(5rem, 20vw, 9rem) var(--g) 0;
+}
+.media,
+.wipe,
+.fill {
+  position: relative;
+}
+.scene .media {
+  overflow: hidden;
+}
+.fill {
+  aspect-ratio: 4 / 5;
+}
+.copy {
+  padding-top: 2rem;
+}
+.copy-b {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+}
+#beginning .media { width: 52vw; }
+#beginning .fill { aspect-ratio: 1; }
+#beginning img { object-position: 8% 50%; }
+#education .media { width: 66vw; margin-left: auto; }
+#education img { object-position: 88% 50%; }
+#design .media { width: 80vw; }
+#design .fill, #madworks .fill { aspect-ratio: 16 / 11; }
+#madworks .media { width: calc(100vw - var(--g)); }
+#freelance .media, #engineering .media, #products .media, #future .media { margin-inline: calc(var(--g) * -1); }
+#engineering .fill, #products .fill { aspect-ratio: 1; }
+#future img { object-position: 64% 50%; }
+.strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.strip li { aspect-ratio: 16 / 11; }
+.strip li:first-child { grid-column: 1 / -1; }
+.film-gl,
+.rail {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .hero-a > span, .hero-b > span { display: inline; }
+  .hero-a { white-space: nowrap; }
+  .hero-a { font-size: min(20.6vw, 36svh); }
+  .hero-b { font-size: min(18.7vw, 33svh); }
+  .hero-a > span, .hero-b > span { font-size: 1em; }
+  .hero-b { white-space: nowrap; }
+  .hero-man { justify-self: center; margin: 0; height: 80%; }
+  .scene { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--g); align-items: end; }
+  .scene .media { width: 100% !important; margin-left: 0 !important; }
+  .scene .copy { padding: 0 0 1rem; }
+  #education .copy, #madworks .copy { order: -1; }
+  #freelance, #products, #future { display: block; }
+  #freelance .media, #products .media, #future .media { width: 100vw !important; margin-left: calc(var(--g) * -1) !important; }
+  #freelance .copy, #products .copy, #future .copy { padding-top: 2.5rem; }
+  #products .fill, #future .fill { aspect-ratio: 16 / 10; }
+  #engineering .media { margin-right: 0; }
+  .strip { grid-template-columns: repeat(6, 1fr); }
+  .strip li { grid-column: span 2 !important; }
+  .strip li:nth-child(-n + 2) { grid-column: span 3 !important; }
+}
+
+/* ── The pinned film ──────────────────────────────────────────────────── */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .film {
+    --rail: 3.25rem;
+    height: 940vh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: calc(100vh - var(--rail));
+    overflow: hidden;
+    container-type: size;
+    --x: 0px;
+    --y: 0px;
+    --w: 100cqw;
+    --h: 100cqh;
+  }
+  .rail {
+    position: sticky;
+    z-index: 40;
+    display: block;
+    bottom: 0;
+    top: calc(100vh - var(--rail));
+    height: var(--rail);
+    background: var(--color-ink);
+  }
+  .rail ol {
+    display: flex;
+    height: 100%;
+    padding-inline: var(--g);
+    gap: 0.5rem;
+  }
+  .rail li {
+    flex: 1;
+  }
+  .rail button {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    color: var(--color-soft);
+    border-top: 3px solid var(--color-rule);
+    transition: color 0.3s;
+  }
+  .rail button::before {
+    content: "";
+    position: absolute;
+    inset: -3px 0 auto;
+    height: 3px;
+    background: var(--color-lavender);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-film);
+  }
+  .rail button[data-past="true"]::before,
+  .rail button[aria-current]::before {
+    transform: none;
+  }
+  .rail button[aria-current],
+  .rail button:hover {
+    color: var(--color-paper);
+  }
+
+  .hero,
+  .scene .media,
+  .film-gl {
+    position: absolute;
+    inset: 0;
+    width: auto !important;
+    margin: 0 !important;
+    clip-path: inset(var(--y) calc(100% - var(--x) - var(--w)) calc(100% - var(--y) - var(--h)) var(--x));
+  }
+  #freelance .media, #products .media, #future .media { width: auto !important; margin: 0 !important; }
+  .scene {
+    display: contents !important;
+  }
+  .wipe,
+  .fill {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto !important;
+  }
+  .film-gl {
+    display: block;
+    z-index: 0;
+  }
+  .film-gl[data-ready="false"] {
+    opacity: 0;
+  }
+
+  /* Opening shot */
+  .hero-in { display: block; height: 100%; min-height: 0; max-height: none; }
+  .hero-a, .hero-b, .hero-man, .hero-voice, .hero-intro { position: absolute; margin: 0; }
+  .hero-a, .hero-b { left: 0; width: 100%; text-align: center; }
+  .hero-a { top: 5.25rem; font-size: min(20.8cqw, 36cqh); }
+  .hero-b { bottom: 0.14em; font-size: min(18.9cqw, 33cqh); }
+  .hero-b > span { font-size: 1em; line-height: 0.8; }
+  .hero-man { bottom: 0; left: 50%; translate: -50% 0; height: 82cqh; }
+  .hero-voice { display: block; left: var(--g); bottom: auto; top: 50cqh; }
+  .hero-intro { inset: 50cqh var(--g) auto auto; width: 17rem; padding: 0; background: none; font-size: 1.0625rem; }
+
+  /* What each frame looks at */
+  .stage img { object-position: 50% 50% !important; }
+  .stage .hero-man { max-width: none; }
+  #beginning .fill { inset: 0 38% 0 0; }
+  #beginning .fill img { object-position: 12% 50% !important; }
+  #education .fill { inset: 0 0 0 38%; }
+  #education .fill img { object-position: 82% 50% !important; }
+  #design .fill { inset: 11cqh 37cqw 13cqh 5cqw; }
+  #madworks .fill { inset: 0 0 0 38cqw; }
+  #madworks .fill img { object-position: 0% 0% !important; }
+  #engineering .fill { inset: 0 36cqw 0 0; }
+  #products .fill { inset: 0 0 0 32cqw; }
+  #products .wipe { background: #171019; }
+  #future .fill img { object-position: 60% 50% !important; }
+  .strip {
+    position: absolute;
+    top: 26cqh;
+    left: 0;
+    display: flex;
+    width: max-content;
+    height: 48cqh;
+    gap: 0;
+  }
+  .strip li { height: 100%; aspect-ratio: 16 / 10; }
+
+  /* Where the words sit */
+  .copy {
+    position: absolute;
+    z-index: 30;
+    padding: 0 !important;
+    pointer-events: none;
+  }
+  .copy a { pointer-events: auto; }
+  .copy .t2 { font-size: min(3.9cqw, 8cqh); }
+  .copy-b { margin-top: 1.75rem; }
+  #beginning .copy { left: 53cqw; width: 38cqw; top: 26cqh; }
+  #education .copy { left: 5cqw; width: 42cqw; top: 14cqh; }
+  #education .copy-b { max-width: 30rem; }
+  #design .copy { left: 67cqw; width: 28cqw; top: 13cqh; }
+  #madworks .copy { left: 5cqw; width: 29cqw; bottom: 12cqh; }
+  #freelance .copy { inset: 0 var(--g); }
+  #freelance .t2 { position: absolute; top: 11cqh; }
+  #freelance .copy-b { position: absolute; right: 0; top: 78cqh; margin: 0; width: 44cqw; max-width: none; }
+  #freelance .copy-b > * { margin-top: 0; }
+  #engineering .copy { left: 68cqw; width: 27cqw; top: 15cqh; }
+  #products .copy { left: 5cqw; width: 31cqw; bottom: 14cqh; }
+  #future .copy { left: 5cqw; width: 40cqw; top: 22cqh; }
+}
+
+/* ── After the film ───────────────────────────────────────────────────── */
+.pick-title {
+  font-size: clamp(3.6rem, 12.5vw, 13rem);
+}
+.closing-man {
+  align-self: end;
+}

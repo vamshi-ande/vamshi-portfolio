@@ -1,0 +1,124 @@
+/* Cover: headline and text share the left, the portrait stands on the right edge of the spread. */
+.cover-spread {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-top: calc(var(--header) + 1.5rem);
+  overflow: hidden;
+}
+.cover-spread h1 {
+  padding-inline: var(--g);
+  font-size: clamp(3.3rem, 15.4vw, 6.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+.cover-man {
+  justify-self: end;
+  width: 104%;
+  max-width: none;
+  margin: 1.5rem -9% 0 0;
+}
+.cover-text {
+  padding: 2rem var(--g) 4rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+@media (min-width: 900px) {
+  .cover-spread {
+    grid-template: auto 1fr / 1fr;
+    min-height: max(100svh, 44rem);
+  }
+  .cover-spread h1 {
+    position: relative;
+    z-index: 1;
+    font-size: min(9.4vw, 17.5svh);
+  }
+  .cover-man {
+    position: absolute;
+    right: -2vw;
+    bottom: 0;
+    width: auto;
+    height: min(88svh, 62vw);
+    margin: 0;
+  }
+  .cover-text {
+    align-self: end;
+    width: 34vw;
+    max-width: 34rem;
+    padding: 0 0 4.5rem;
+    margin-left: var(--g);
+    background: none;
+    color: inherit;
+  }
+}
+
+.beliefs {
+  position: relative;
+  overflow: clip;
+}
+.beliefs-man img {
+  display: block;
+  width: 100%;
+}
+.beliefs ol {
+  padding: 4rem var(--g) 6rem;
+  display: grid;
+  gap: 5rem;
+}
+@media (min-width: 900px) {
+  .beliefs {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+  }
+  .beliefs-man {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: end;
+  }
+  .beliefs-man img {
+    width: 118%;
+    max-width: none;
+    margin-left: -10%;
+  }
+  .beliefs ol {
+    display: block;
+    padding: 0 var(--g) 0 4vw;
+  }
+  .beliefs li {
+    min-height: 82svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 34rem;
+  }
+  .beliefs li:nth-child(2) {
+    margin-left: auto;
+  }
+}
+
+.index li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  border-top: 1px solid var(--color-rule);
+  padding-block: 0.7rem;
+}
+.index-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  color: var(--color-soft);
+}
+.index-refs a:hover,
+.index li:hover .index-refs {
+  color: var(--color-paper);
+}
+@media (hover: hover) and (min-width: 900px) {
+  .index:hover li:not(:hover) > .sans {
+    color: var(--color-soft);
+  }
+}

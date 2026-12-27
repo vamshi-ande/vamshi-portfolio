@@ -1,0 +1,54 @@
+.room-n {
+  display: block;
+  color: var(--color-violet);
+  font-size: clamp(5rem, 13vw, 15rem);
+  line-height: 0.76;
+  margin-bottom: 0.14em;
+}
+.on-light .room-n { color: var(--color-ink); }
+.bg-shirt .room-n { color: transparent; -webkit-text-stroke: 1.5px var(--color-lavender); }
+.bg-shirt .soft { color: var(--color-mist); }
+
+/* Room 1 */
+.swap { padding: 2.5rem var(--g) 0; }
+.swap-stage { display: grid; gap: 1.25rem; }
+.swap figcaption { padding-top: 0.6rem; }
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .swap { height: calc(100vh * var(--n)); padding: 0; margin-top: 3rem; }
+  .swap-stage { position: sticky; top: 0; height: 100vh; gap: 0; }
+  .swap figure {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--col);
+    padding: 4vh var(--g) 5vh;
+    background: var(--color-ink);
+  }
+  .swap figure img { width: auto; max-width: 100%; height: 88vh; object-fit: contain; object-position: 0 100%; }
+  .swap figcaption { width: 13rem; font-size: 1.25rem; font-weight: 600; line-height: 1.25; padding: 0; }
+}
+
+/* Room 2 */
+.modules li {
+  font-size: clamp(2.1rem, 4.6vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 1023px) {
+  .modules { columns: 2; }
+  .modules li { font-size: clamp(1.4rem, 6vw, 3rem); line-height: 1.3; }
+}
+
+/* Room 3 */
+.mai { overflow: clip; }
+.mai-in { display: grid; gap: 3rem; padding-block: 6rem; }
+.mai-phone { width: 78%; max-width: 24rem; margin-inline: auto; border: 8px solid var(--color-ink); }
+.mai-phone img { display: block; width: 100%; }
+.mai .room-n { margin-bottom: 2rem; }
+@media (min-width: 1024px) {
+  .mai-in { grid-template-columns: 1fr 27vw 1fr; gap: 0 5vw; padding-block: 9rem; }
+  .mai-phone { width: 100%; max-width: none; position: sticky; top: 6vh; align-self: start; }
+  .mai-phone img { max-height: 88vh; object-fit: cover; object-position: top; }
+  .mai-l { align-self: start; position: sticky; top: 16vh; }
+}

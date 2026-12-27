@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# andevamshi.in
 
-## Getting Started
+Portfolio of Vamshi Ande, full-stack software engineer. "From pixels to products."
 
-First, run the development server:
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, GSAP with ScrollTrigger (scroll), Motion (interface), Three.js with React Three Fiber (one object on the home page).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # http://localhost:3000
+npm run build    # production build, every page prerendered
+npm run lint
+npm run check    # every picture and slug named in lib/ exists
+npm run resume   # rebuild public/vamshi-ande-resume.pdf from lib/ (needs Chrome)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## The idea
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+One frame. It closes on the portrait, then opens a little wider with each chapter of the story until it fills the screen. Inside it, one block becomes a page, the page opens into a system, and the system becomes a product.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Colour** comes from the shirt in the portrait: plum, violet, lavender. Tokens are at the top of `app/globals.css`.
+- **Type** has two voices. Newsreader (serif) is the designer, Mona Sans (grotesque) is the engineer.
+- **Large screens** get the pinned film: `components/home/Film.tsx`, scene data in `lib/journey.ts`.
+- **Phones, tablets, reduced motion and no JavaScript** get the same eight chapters as an ordinary page, designed in `app/home.css`.
+- **3D** (`components/object/`) loads only for the pinned film, after the page is idle. The stills in `public/film/` are its fallback.
 
-## Learn More
+## Content lives in `lib/`
 
-To learn more about Next.js, take a look at the following resources:
+| File | What it holds |
+| --- | --- |
+| `site.ts` | Name, email, socials, nav, résumé path, portrait |
+| `journey.ts` | The eight chapters of the home film and their frames |
+| `experience.ts` | Career chapters, education, certificates |
+| `projects.ts` | Case studies, the six featured projects, the client-site archive |
+| `skills.ts` | Skills and the projects that use them |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Add a case study:** add an entry to `caseStudies` and put its pictures in `public/work/<slug>/`. The page, sitemap, metadata and 404 handling follow. Sections appear only when their fields exist. `status` must be true: Live, Internal, In development or Concept.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If a case study opens on a light ground, add it to `ground` in `app/work/[slug]/page.tsx` and to `light` in `components/site/Header.tsx`.
 
-## Deploy on Vercel
+## Shared scroll behaviour
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Wrap a page in `Motion` (`components/motion/Motion.tsx`) and mark elements with `data-lines`, `data-wipe`, `data-drift` or `data-grow`. Content is visible without JavaScript; hidden start states are set only by the script.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Interface animation uses `motion/react-m`, not `motion/react`, so the engine can load after the page.
+
+## Contact form
+
+`app/contact/actions.ts` validates, filters bots, rate-limits (in memory, per instance) and sends through Resend. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`. Without them the form says it can't deliver and points to email.
+
+## Notes
+
+- `proxy.ts` returns a real 404 for unknown `/work/<slug>` URLs before the streamed shell starts. `/products` redirects to `/work`.
+- Next keeps recent routes in the DOM, hidden, so tests should query visible elements.
+- `assets/fonts/` holds trimmed copies of Newsreader and Mona Sans (renamed Portfolio Sans, as its licence requires). A new character or weight needs a new cut.
+- The still lifes in `public/film/` are 3D renders made for this site.
+- The old site served `andevamshi.in/vineladder-developers` and `/myprojects.php`; deploying this replaces them.
